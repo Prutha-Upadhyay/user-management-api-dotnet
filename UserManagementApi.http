@@ -1,0 +1,41 @@
+@UserManagementApi_HostAddress = http://localhost:5180
+@ApiKey = student-api-key-123
+
+GET {{UserManagementApi_HostAddress}}/api/users
+X-API-KEY: {{ApiKey}}
+
+###
+
+GET {{UserManagementApi_HostAddress}}/api/users/1
+X-API-KEY: {{ApiKey}}
+
+###
+
+POST {{UserManagementApi_HostAddress}}/api/users
+Content-Type: application/json
+X-API-KEY: {{ApiKey}}
+
+{
+  "firstName": "Priya",
+  "lastName": "Mehta",
+  "email": "priya.mehta@example.com",
+  "age": 22
+}
+
+###
+
+PUT {{UserManagementApi_HostAddress}}/api/users/1
+Content-Type: application/json
+X-API-KEY: {{ApiKey}}
+
+{
+  "firstName": "Ava",
+  "lastName": "Shah",
+  "email": "ava.updated@example.com",
+  "age": 25
+}
+
+###
+
+DELETE {{UserManagementApi_HostAddress}}/api/users/2
+X-API-KEY: {{ApiKey}}
